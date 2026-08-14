@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import supabase from '@/lib/supabase';
+import { UAParser } from 'ua-parser-js';
 
 export async function GET(request, { params }) {
   const { id } = await params;
@@ -53,10 +54,15 @@ export async function GET(request, { params }) {
   const userAgent = request.headers.get('user-agent') || '';
   const referrer = request.headers.get('referer') || null;
 
+  const parser = new UAParser(userAgent);
+  const device = parser.getDevice().type || 'desktop';
+  const browser = parser.getBrowser().name || 'Unknown';
+
   supabase.from('clicks').insert({
-    link_id: id,
-    referrer,
-    // country/device/browser parsing comes in the analytics step
+  link_id: id,
+  referrer,
+  device,
+  browser,
   }).then(() => {});
 
   supabase
