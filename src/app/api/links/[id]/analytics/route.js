@@ -51,13 +51,16 @@ export async function GET(request, { params }) {
     referrerCounts[ref] = (referrerCounts[ref] || 0) + 1;
   });
 
-  return NextResponse.json({
+return NextResponse.json({
     link_id: id,
     destination_url: link.destination_url,
     total_clicks: link.click_count,
     created_at: link.created_at,
+    expires_at: link.expires_at,
+    max_clicks: link.max_clicks,
+    is_active: link.is_active,
     clicks_by_day: clicksByDay,
     top_referrers: referrerCounts,
-    recent_clicks: clicks.slice(0, 20), // last 20 raw click records
-  });
+    recent_clicks: clicks.slice(0, 20),
+});
 }
